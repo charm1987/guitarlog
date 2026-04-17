@@ -1,1 +1,18 @@
-{"name":"GuitarLog - Practice Tracker","short_name":"GuitarLog","description":"Track your guitar practice sessions. Timer, log, stats, chord reference. For every guitarist.","start_url":"/index.html","display":"standalone","background_color":"#ffffff","theme_color":"#7C3AED","orientation":"portrait","icons":[{"src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127928;</text></svg>","sizes":"any","type":"image/svg+xml"}]}
+{
+    "name": "GuitarLog - Practice Tracker",
+    "short_name": "GuitarLog",
+    "description": "Track your guitar practice sessions. Timer, log, stats, chord reference. For every guitarist.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#7C3AED",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127928;</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "scope": "./"
+}
