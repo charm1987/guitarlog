@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7C3AED">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>GuitarLog - Practice Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo"><span class="logo-icon">&#127928;</span><span class="logo-text">GuitarLog</span></div>
+                <button class="icon-btn" id="btnLang">&#127760;</button>
+            </div>
+            <div class="stats-bar">
+                <div class="stat"><span class="stat-val" id="statStreak">0</span><span class="stat-label" data-i18n="day_streak">day streak</span></div>
+                <div class="stat"><span class="stat-val" id="statTotal">0h</span><span class="stat-label" data-i18n="total_practice">total</span></div>
+                <div class="stat"><span class="stat-val" id="statToday">0m</span><span class="stat-label" data-i18n="today">today</span></div>
+            </div>
+        </header>
+        <main id="mainContent">
+            <!-- Timer View -->
+            <section id="viewTimer" class="view active">
+                <div class="timer-card">
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <div class="timer-category" id="timerCategory">
+                        <select id="selectCategory" class="cat-select">
+                            <option value="scales">Scales</option>
+                            <option value="chords">Chords</option>
+                            <option value="songs">Songs</option>
+                            <option value="technique">Technique</option>
+                            <option value="theory">Theory</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="text" id="inputWhat" class="what-input" placeholder="What are you practicing?">
+                    </div>
+                    <div class="timer-btns">
+                        <button class="timer-btn start" id="btnStart" data-i18n="start">Start</button>
+                        <button class="timer-btn stop" id="btnStop" style="display:none" data-i18n="stop">Stop</button>
+                        <button class="timer-btn reset" id="btnReset" style="display:none" data-i18n="reset">Reset</button>
+                    </div>
+                </div>
+            </section>
+            <!-- Log View -->
+            <section id="viewLog" class="view">
+                <div class="section-header"><h2 data-i18n="practice_log">Practice Log</h2></div>
+                <div id="logList" class="log-list"></div>
+            </section>
+            <!-- Stats View -->
+            <section id="viewStats" class="view">
+                <div class="section-header"><h2 data-i18n="stats">Statistics</h2></div>
+                <div id="statsBreakdown" class="stats-breakdown"></div>
+                <div class="section-header" style="margin-top:20px"><h2 data-i18n="chord_ref">Quick Chord Reference</h2></div>
+                <div id="chordGrid" class="chord-grid"></div>
+            </section>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="viewTimer"><span class="nav-icon">&#9201;</span><span data-i18n="timer">Timer</span></button>
+            <button class="nav-item" data-view="viewLog"><span class="nav-icon">&#128203;</span><span data-i18n="log">Log</span></button>
+            <button class="nav-item" data-view="viewStats"><span class="nav-icon">&#128202;</span><span data-i18n="stats">Stats</span></button>
+        </nav>
+        <!-- Language -->
+        <div class="modal-overlay" id="modalLang" style="display:none;">
+            <div class="modal modal-sm"><div class="modal-header"><h3 data-i18n="language">Language</h3><button class="close-btn" id="btnCloseLang">&times;</button></div>
+            <div class="modal-body"><button class="lang-btn" data-lang="en">English</button><button class="lang-btn" data-lang="zh">&#20013;&#25991;</button><button class="lang-btn" data-lang="es">Espa&#241;ol</button><button class="lang-btn" data-lang="ja">&#26085;&#26412;&#35486;</button><button class="lang-btn" data-lang="de">Deutsch</button><button class="lang-btn" data-lang="fr">Fran&#231;ais</button></div></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
